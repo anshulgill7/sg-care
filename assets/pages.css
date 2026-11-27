@@ -52,6 +52,13 @@ nav a[aria-current="page"] { color: var(--blue); font-weight: 700; box-shadow: i
 .note-sm { margin-top: 16px; font-size: .9rem; color: var(--muted); }
 @media (max-width: 800px) { .dd-wrap { grid-template-columns: 1fr; } }
 
+/* services by suburb */
+.suburbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.sub { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; border-left: 0; box-shadow: inset 4px 0 0 var(--green); min-width: 0; }
+.sub.reg { box-shadow: inset 4px 0 0 var(--blue); }
+.sub h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.sub p { font-size: .9rem; color: var(--muted); }
+
 /* shared footer */
 footer { background: var(--navy); color: #c3d3e2; }
 .foot-cta { background: #0b2238; }
