@@ -50,6 +50,11 @@
     set("o-gst", money(gst));
     set("o-ex", money(ex));
     set("o-inc", money(ex + gst));
+    var depBox = document.getElementById("o-dep-box");
+    if (depBox) {
+      depBox.hidden = !regional;
+      set("o-dep", money((first + travel) * 1.10));
+    }
   }
   form.addEventListener("input", calc);
   form.addEventListener("change", calc);
