@@ -1,4 +1,4 @@
-/* S/G Care site scripts. Each part only runs on pages that have its elements. */
+/* S/G Fitness & Care site scripts. Each part only runs on pages that have its elements. */
 
 /* Price calculator
    Perth metro: $50 site visit (covers up to 1 hour) + $50 per extra hour.
@@ -59,6 +59,38 @@
   form.addEventListener("input", calc);
   form.addEventListener("change", calc);
   calc();
+})();
+
+/* Home page fitness carousel: changes every 7 seconds, with arrows and dots; pauses while hovered or focused. */
+(function () {
+  var c = document.getElementById("fit-carousel");
+  if (!c) return;
+  var slides = c.querySelectorAll(".slide");
+  var dotsWrap = c.querySelector(".cdots");
+  var cur = 0, paused = false;
+  var dots = [];
+  slides.forEach(function (s, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("role", "tab");
+    d.setAttribute("aria-label", "Photo " + (i + 1) + " of " + slides.length);
+    d.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    d.addEventListener("click", function () { go(i); });
+    dotsWrap.appendChild(d); dots.push(d);
+    s.querySelector("img").loading = "eager";
+  });
+  function go(n) {
+    slides[cur].classList.remove("on"); dots[cur].setAttribute("aria-selected", "false");
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add("on"); dots[cur].setAttribute("aria-selected", "true");
+  }
+  c.querySelector(".prev").addEventListener("click", function () { go(cur - 1); });
+  c.querySelector(".next").addEventListener("click", function () { go(cur + 1); });
+  c.addEventListener("mouseenter", function () { paused = true; });
+  c.addEventListener("mouseleave", function () { paused = false; });
+  c.addEventListener("focusin", function () { paused = true; });
+  c.addEventListener("focusout", function () { paused = false; });
+  setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, 7000);
 })();
 
 /* Service photos: each card shows its photos one at a time, changing every 7 seconds. */
@@ -166,7 +198,7 @@
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
     if (data._honey) return;
-    data._subject = "New enquiry from the S/G Care website";
+    data._subject = "New enquiry from the S/G Fitness & Care website";
     data._template = "table";
     send.disabled = true;
     send.textContent = "Sending...";
