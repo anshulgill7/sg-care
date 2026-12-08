@@ -56,6 +56,12 @@
 <meta property="og:description" content="One-on-one personal training and private yoga with Gill in Perth: outdoors, at your home, online or in a studio. PT from $45 + GST. Plus home, pet and senior check-in visits.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2d4a">
+<meta name="apple-mobile-web-app-title" content="S/G Fitness">
+<meta name="application-name" content="S/G Fitness">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -100,6 +106,36 @@
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   </defs>
 </svg>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-photo"></div>
+  <div class="intro-inner">
+    <svg class="intro-logo" viewBox="-20 -16 40 31"><use href="#sg-letters" x="-20" y="-16" width="40" height="31"/></svg>
+    <div class="intro-word">Fitness &amp; Care</div>
+    <div class="intro-line">Train with Gill</div>
+    <div class="intro-sub">Personal training &middot; Yoga &middot; Perth</div>
+  </div>
+  <button type="button" class="intro-skip" tabindex="-1">Skip</button>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('intro');
+  if (!el) return;
+  // Jumping straight to a section (e.g. index.html#rates) skips the intro.
+  if (location.hash) { el.parentNode.removeChild(el); return; }
+  document.documentElement.classList.add('intro-on');
+  var done = false;
+  function close() {
+    if (done) return; done = true;
+    el.classList.add('out');
+    document.documentElement.classList.remove('intro-on');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 600);
+  }
+  el.querySelector('.intro-skip').addEventListener('click', close);
+  el.addEventListener('click', close);
+  document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  setTimeout(close, 2000);
+})();
+</script>
 
 <div class="strip">
   <div class="wrap">

@@ -1,0 +1,15 @@
+{
+  "name": "S/G Fitness & Care",
+  "short_name": "S/G Fitness",
+  "description": "Personal training and yoga in Perth, plus home, pet and senior care.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2d4a",
+  "theme_color": "#0f2d4a",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
