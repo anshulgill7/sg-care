@@ -1,5 +1,17 @@
 /* Multi-page additions: header nav on every screen size, page headers, home link cards, shared footer. */
 
+/* ---- Home page reviews invite ---- */
+.reviews { padding-top: 8px; }
+.review-card { max-width: 720px; margin: 0 auto; text-align: center; background: #fff;
+  border: 1px solid #dbe6ef; border-radius: 18px; padding: 34px 26px; box-shadow: 0 10px 30px rgba(15,45,74,.07); }
+.review-card .stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 10px; }
+.review-card .stars .ico { width: 26px; height: 26px; fill: #f5b301; stroke: #e0a100; stroke-width: 1; }
+.review-card h2 { margin: 4px 0 8px; }
+.review-card .lead { margin: 0 auto 18px; max-width: 560px; }
+.review-card .btn .ico { width: 18px; height: 18px; }
+.review-soon { display: inline-block; margin: 0; padding: 9px 18px; border-radius: 999px;
+  background: #eef6f1; color: #1d7a52; font-weight: 600; font-size: .95rem; }
+
 /* ---- Home page intro: photo + logo, about 2 s ---- */
 .intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
   background: #0f2d4a; color: #fff; cursor: pointer; text-align: center;
